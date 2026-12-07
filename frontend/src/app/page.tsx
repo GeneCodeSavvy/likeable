@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ProjectComposer } from "@/components/project-composer";
 import { ProjectPreview } from "@/components/project-preview";
+import { ZaiKeyButton } from "@/components/zai-key-button";
 import ShutterGlyphFooter from "@/components/ui/shutter-glyph-footer";
 import { api, type Project } from "@/lib/api";
 import styles from "./page.module.css";
@@ -63,6 +64,7 @@ export default function HomePage() {
             <Image src="/likeable.svg" width={16} height={16} className={styles.brandLogo} alt="" aria-hidden="true" />
             <span>Likeable</span>
           </Link>
+          <ZaiKeyButton />
         </header>
         <main className={styles.main}>
           <section className={styles.hero} aria-labelledby="hero-heading">

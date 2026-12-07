@@ -145,6 +145,7 @@ export function useWorkspace(projectId?: string) {
       try {
         for await (const event of api.streamMessage(current.id, text, {
           initial,
+          zaiApiKey: window.sessionStorage.getItem("likeable:zai-api-key") ?? undefined,
         })) {
           switch (event.type) {
             case "thinking":

@@ -67,6 +67,9 @@ export function createApp(service: ProjectService) {
   });
   app.post("/project/chat/:id", async (request, response) => {
     const body = chatSchema.parse(request.body);
+    const zaiApiKey = request.get("X-Zai-Api-Key")?.trim();
+    if (!zaiApiKey && !process.env.ZAI_API_KEY?.trim())
+      throw new HttpError(400, "Add your Z.ai API key from the Likeable homepage.");
     const session = await service.startRun(
       projectId(request),
       body.message,
@@ -82,7 +85,7 @@ export function createApp(service: ProjectService) {
     const heartbeat = setInterval(() => write(": keep-alive\n\n"), 15000);
     try {
       // Continue saving the result after a browser disconnect; reload can recover it.
-      for await (const event of service.executeRun(session))
+      for await (const event of service.executeRun(session, zaiApiKey))
         write(`data: ${JSON.stringify(event)}\n\n`);
       write("data: [DONE]\n\n");
     } catch (error) {

@@ -142,9 +142,10 @@ export function streamChat(
   sandbox: Sandbox,
   history: ModelMessage[],
   onWrite: (path: string, content: string) => Promise<void>,
+  zaiApiKey?: string,
 ) {
   const model = createZai({
-    apiKey: process.env.ZAI_API_KEY ?? "",
+    apiKey: zaiApiKey ?? process.env.ZAI_API_KEY ?? "",
     baseURL: process.env.ZAI_BASE_URL || "https://api.z.ai/api/paas/v4",
   })(process.env.ZAI_MODEL || "glm-4.7");
   return createChatEngine(model)(message, projectId, sandbox, history, onWrite);

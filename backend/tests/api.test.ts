@@ -11,7 +11,8 @@ test("HTTP API validates requests and streams persisted generation results", asy
     "src/App.tsx": "source",
     "package.json": "{}",
   });
-  const engine: ChatEngine = async function* () {
+  const engine: ChatEngine = async function* (_message, _id, _sandbox, _history, _onWrite, key) {
+    expect(key).toBe("test-visitor-key");
     yield { type: "done", data: { text: "Built" } };
   };
   const service = new ProjectService(
@@ -44,7 +45,7 @@ test("HTTP API validates requests and streams persisted generation results", asy
     const { data } = (await created.json()) as { data: { id: string } };
     const stream = await fetch(`${base}/project/chat/${data.id}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-Zai-Api-Key": "test-visitor-key" },
       body: JSON.stringify({ message: "Build", initial: true }),
     });
     expect(stream.headers.get("Content-Type")).toContain("text/event-stream");
@@ -60,7 +61,7 @@ test("HTTP API validates requests and streams persisted generation results", asy
     ]);
     const duplicate = await fetch(`${base}/project/chat/${data.id}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-Zai-Api-Key": "test-visitor-key" },
       body: JSON.stringify({ message: "Build", initial: true }),
     });
     expect(duplicate.status).toBe(409);

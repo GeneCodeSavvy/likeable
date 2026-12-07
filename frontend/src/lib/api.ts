@@ -67,11 +67,14 @@ export class ApiClient {
   async *streamMessage(
     id: string,
     message: string,
-    options: { initial?: boolean; signal?: AbortSignal } = {},
+    options: { initial?: boolean; signal?: AbortSignal; zaiApiKey?: string } = {},
   ): AsyncGenerator<StreamEvent> {
     const response = await fetch(`${this.baseUrl}/project/${id}/chat`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.zaiApiKey ? { "X-Zai-Api-Key": options.zaiApiKey } : {}),
+      },
       body: JSON.stringify({ message, initial: options.initial }),
       signal: options.signal,
     });

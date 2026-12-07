@@ -6,11 +6,15 @@ export async function POST(
 ) {
   try {
     const { id } = await params;
+    const zaiApiKey = request.headers.get("X-Zai-Api-Key");
     const response = await fetch(
       `${BACKEND_URL}/project/chat/${encodeURIComponent(id)}`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(zaiApiKey ? { "X-Zai-Api-Key": zaiApiKey } : {}),
+        },
         body: JSON.stringify(await request.json()),
         cache: "no-store",
       },

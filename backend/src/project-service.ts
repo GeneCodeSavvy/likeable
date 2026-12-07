@@ -33,6 +33,7 @@ export type ChatEngine = (
   sandbox: Sandbox,
   history: ModelMessage[],
   onWrite: (path: string, content: string) => Promise<void>,
+  zaiApiKey?: string,
 ) => AsyncGenerator<StreamEvent>;
 export class ProjectService {
   private sandboxes = new Map<string, Sandbox>();
@@ -175,7 +176,7 @@ export class ProjectService {
     const run = this.store.beginRun(id, message, initial);
     return { run, sandbox, history };
   }
-  async *executeRun(session: RunSession): AsyncGenerator<StreamEvent> {
+  async *executeRun(session: RunSession, zaiApiKey?: string): AsyncGenerator<StreamEvent> {
     const { run, sandbox, history } = session;
     let changes: FileChange[] = [];
     let finalText = "";
@@ -193,6 +194,7 @@ export class ProjectService {
         sandbox,
         history,
         checkpoint,
+        zaiApiKey,
       )) {
         if (event.type === "file_complete") {
           changes = [

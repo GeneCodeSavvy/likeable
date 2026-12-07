@@ -5,10 +5,10 @@ import { streamChat } from "./src/graph";
 import { ProjectStore } from "./src/store";
 import { ProjectService, e2bProvider } from "./src/project-service";
 config();
-for (const name of ["ZAI_API_KEY", "E2B_API_KEY", "E2B_TEMPLATE_ID"] as const) {
+for (const name of ["E2B_API_KEY", "E2B_TEMPLATE_ID"] as const) {
   if (!process.env[name]?.trim())
     throw new Error(
-      `Missing ${name}. Copy .env.example to .env and configure your Z.ai key and accessible E2B template.`,
+      `Missing ${name}. Copy .env.example to .env and configure E2B.`,
     );
 }
 const port = Number(process.env.PORT || 3001);
