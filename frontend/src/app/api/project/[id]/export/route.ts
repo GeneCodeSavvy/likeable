@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:3001";
+import { BACKEND_URL } from "@/lib/backend-url";
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },

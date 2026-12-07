@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { BACKEND_URL } from "@/lib/backend-url";
 
-const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:3001";
 
 interface RouteParams {
   params: Promise<{ id: string }>;
