@@ -1,5 +1,6 @@
 # Locally installed agent skills and temporary design review output
-.agents/skills/
+.agents/skills/*
+!.agents/skills/deploy-likeable/
 .design-system/
 
 # Keep internal planning and design notes local.
